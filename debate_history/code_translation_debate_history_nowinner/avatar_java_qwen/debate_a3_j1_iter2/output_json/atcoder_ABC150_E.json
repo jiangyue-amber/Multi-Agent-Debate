@@ -1,0 +1,5 @@
+{
+    "agent_response": "def power(x, n, mod):\n    if n == 0:\n        return 1\n    val = power(x, n // 2, mod)\n    val = val * val % mod\n    if n % 2 == 1:\n        val = val * x % mod\n    return val\n\ndef atcoder_ABC150_E():\n    mod = 10 ** 9 + 7\n    n = int(input())\n    c = list(map(int, input().split()))\n    if n == 1:\n        print(c[0] * 2 % mod)\n        return\n    c.sort(reverse=True)\n    b = power(2, n, mod)\n    a = power(2, n - 2, mod)\n    ans = 0\n    for i in range(n):\n        val = a * (i + 2) % mod\n        val *= c[i]\n        val %= mod\n        ans += val\n        ans %= mod\n    ans *= b\n    ans %= mod\n    print(ans)\n\natcoder_ABC150_E()",
+    "Reasoning": "All three agents provided semantically equivalent and functionally correct Python translations of the Java code. They all correctly handled input, sorting, and the necessary calculations with modulo operations. The `power` function was accurately translated, and the main logic was preserved. Since all agents provided the same correct translation, any one of them can be considered the winner. I have chosen Agent 1 as the winner.",
+    "Winning Agent": 1
+}

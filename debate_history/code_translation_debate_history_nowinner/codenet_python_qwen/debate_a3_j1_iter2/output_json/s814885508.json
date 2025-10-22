@@ -1,0 +1,5 @@
+{
+    "agent_response": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        try (Scanner scanner = new Scanner(System.in)) {\n            int X = scanner.nextInt();\n            int K = scanner.nextInt();\n            int D = scanner.nextInt();\n\n            int r = X / D;\n            if (Math.abs(r) > K) {\n                System.out.println(Math.abs(X) - K * D);\n                return;\n            }\n            int a = X - r * D;\n            if ((K - r) % 2 == 0) {\n                System.out.println(a);\n            } else {\n                System.out.println(Math.abs(D - a));\n            }\n        }\n    }\n}",
+    "Reasoning": "Agent 3 provided a translation that is both semantically equivalent and functionally correct. The use of a try-with-resources statement ensures that the `Scanner` object is closed properly, which is a best practice in Java. Additionally, the code avoids using `System.exit(0)` to terminate the program, instead returning from the `main` method, which is a more conventional approach in Java.",
+    "Winning Agent": 3
+}

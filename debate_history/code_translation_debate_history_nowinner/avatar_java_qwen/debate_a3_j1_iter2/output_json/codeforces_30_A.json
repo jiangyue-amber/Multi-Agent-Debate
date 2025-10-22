@@ -1,0 +1,5 @@
+{
+    "agent_response": "def task4(a, b, n):\n    if a == 0:\n        if b == 0:\n            return 1\n        else:\n            return \"No solution\"\n    \n    if b % a != 0:\n        return \"No solution\"\n    \n    b //= a\n    neg = b < 0\n    if neg and n % 2 == 0:\n        return \"No solution\"\n    \n    if neg:\n        b = -b\n    \n    # Determine the range for x\n    max_x = int(b**(1/n)) + 1 if n > 0 else 0\n    \n    for x in range(-max_x, max_x + 1):\n        if x**n == b:\n            return x if not neg else -x\n    \n    return \"No solution\"\n\n# Read input\na, b, n = map(int, input().split())\nprint(task4(a, b, n))",
+    "Reasoning": "Agent 2 provided a more accurate and efficient translation of the Java code into Python. The code handles special cases, checks for divisibility, and considers negative values of `x` when `n` is odd. It also uses integer exponentiation to avoid floating-point precision issues and iterates over a more reasonable range for `x` based on the magnitude of `B` and `n`.",
+    "Winning Agent": 2
+}

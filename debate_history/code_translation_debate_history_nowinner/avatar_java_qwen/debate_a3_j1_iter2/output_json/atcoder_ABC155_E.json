@@ -1,0 +1,5 @@
+{
+    "agent_response": "def atcoder_ABC155_E():\n    number = input().strip()\n    digits = [0] * (len(number) + 1)\n    for i in range(len(number)):\n        digits[i] = int(number[len(number) - 1 - i])\n    \n    bills = 0\n    for i in range(len(number) + 1):\n        if digits[i] == 10:\n            digits[i + 1] += 1\n            digits[i] = 0\n        if digits[i] < 5:\n            bills += digits[i]\n        elif digits[i] == 5:\n            if digits[i + 1] >= 5:\n                digits[i + 1] += 1\n            bills += 5\n        else:\n            digits[i + 1] += 1\n            bills += 10 - digits[i]\n    \n    print(bills)\n\nif __name__ == \"__main__\":\n    atcoder_ABC155_E()",
+    "Reasoning": "All three agents provided functionally equivalent Python code that mirrors the logic of the original Java code. The code is semantically equivalent and preserves the functionality of the Java code. Since all agents provided the same correct translation, any one of them can be chosen as the winner. Agent 1 was selected arbitrarily.",
+    "Winning Agent": 1
+}

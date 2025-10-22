@@ -1,0 +1,5 @@
+{
+    "agent_response": "from bisect import bisect_left, bisect_right\n\nn, *l = map(int, open(0).read().split())\nl.sort()\nans = 0\nfor i in range(n):\n    for j in range(i + 1, n):\n        a = l[i]\n        b = l[j]\n        right = bisect_left(l, a + b)\n        left = bisect_right(l, max(a - b, b - a))\n        tmp = max(0, right - left)\n        if left <= i < right:\n            tmp -= 1\n        if left <= j < right:\n            tmp -= 1\n        ans += tmp\nprint(ans // 3)",
+    "Reasoning": "Agent 1 provided a complete and correct translation of the Java code into Python, including the use of `bisect_left` and `bisect_right` for binary search operations. The code is fully functional and executable, preserving the logic and functionality of the original Java code. Agent 2 and Agent 3 only provided the `find` function, which is a part of the solution but not the complete code. Therefore, Agent 1 is the winning agent.",
+    "Winning Agent": 1
+}

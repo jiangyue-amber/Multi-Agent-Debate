@@ -1,0 +1,5 @@
+{
+    "agent_response": "def is_latin_letter(c):\n    return 'a' <= c <= 'z' or 'A' <= c <= 'Z'\n\ndef is_punctuation(c):\n    return c in {'.', ',', '!', '?'}\n\ndef codeforces_147_A():\n    s = input()\n    res = []\n    n = len(s)\n    \n    if n > 0:\n        res.append(s[0])\n    \n    for i in range(1, n):\n        c = s[i]\n        if is_latin_letter(c):\n            if not is_latin_letter(s[i - 1]):\n                res.append(' ')\n            res.append(c)\n        elif is_punctuation(c):\n            res.append(c)\n    \n    print(''.join(res))\n\n# Call the function to execute\ncodeforces_147_A()",
+    "Reasoning": "Agent 2 and Agent 3 both provided corrected Python code that accurately reflects the logic of the Java code, including handling both lowercase and uppercase Latin letters and the specified punctuation marks. However, Agent 2's code is more concise and directly addresses the issues pointed out in the initial translation by Agent 1. Therefore, Agent 2's code is selected as the winning translation.",
+    "Winning Agent": 2
+}

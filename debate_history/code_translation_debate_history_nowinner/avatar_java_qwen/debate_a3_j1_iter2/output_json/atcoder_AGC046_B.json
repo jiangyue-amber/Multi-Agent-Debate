@@ -1,0 +1,5 @@
+{
+    "agent_response": "def atcoder_AGC046_B():\n    A, B, C, D = map(int, input().split())\n    MOD = 998244353\n    dp = [[0] * (D + 1) for _ in range(C + 1)]\n    dp[A][B] = 1\n    for c in range(A, C + 1):\n        for d in range(B, D + 1):\n            if c == A and d == B:\n                continue\n            ans = 0\n            if c > A:\n                part = dp[c - 1][d]\n                ans = (part * d) % MOD\n            if d > B:\n                part = dp[c][d - 1]\n                ans = (ans + (part * c) % MOD) % MOD\n            if c > A and d > B:\n                ans = (ans - (dp[c - 1][d - 1] * (c - 1) * (d - 1)) % MOD) % MOD\n            dp[c][d] = (ans + MOD) % MOD\n    print(dp[C][D])\n\natcoder_AGC046_B()",
+    "Reasoning": "All three agents provided valid translations of the Java code into Python, preserving the functionality and producing compilable, executable code. The translations are semantically equivalent and functionally correct. Since all agents provided the same correct translation, any one of them can be considered the winner. For the sake of selection, Agent 1 is chosen.",
+    "Winning Agent": 1
+}

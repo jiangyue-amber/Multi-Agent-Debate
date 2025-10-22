@@ -1,0 +1,5 @@
+{
+    "agent_response": "import math\n\ndef atcoder_ABC133_B():\n    n, d = map(int, input().split())\n    points = [list(map(int, input().split())) for _ in range(n)]\n    \n    def dist(x, y):\n        tmp = 0.0\n        for i in range(d):\n            tmp += (x[i] - y[i]) ** 2\n        return math.sqrt(tmp)\n    \n    count = 0\n    for i, elm in enumerate(points):\n        for j in range(i + 1, n):\n            if dist(elm, points[j]).is_integer():\n                count += 1\n    print(count)\n\n# Call the function if this script is executed as the main program\nif __name__ == \"__main__\":\n    atcoder_ABC133_B()",
+    "Reasoning": "All three agents provided functionally correct and semantically equivalent Python code that mirrors the logic of the original Java code. However, Agent 1's code includes a separate function `dist` to calculate the distance, which makes the code more modular and easier to read. This is a minor but beneficial improvement in code structure. Therefore, Agent 1's translation is selected as the winning translation.",
+    "Winning Agent": 1
+}

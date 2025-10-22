@@ -1,0 +1,5 @@
+{
+    "agent_response": "def atcoder_ABC122_C():\n    import sys\n    input = sys.stdin.read\n    data = input().split()\n    \n    n = int(data[0])\n    q = int(data[1])\n    s = data[2]\n    problems = [(int(data[2 + 2 * i]), int(data[3 + 2 * i])) for i in range(q)]\n    \n    frag = [0] * (n + 1)\n    rui = [0] * (n + 1)\n    \n    for i in range(2, n + 1):\n        if s[i - 2:i] == 'AC':\n            frag[i] += 1\n        rui[i] = rui[i - 1] + frag[i]\n    \n    results = []\n    for l, r in problems:\n        results.append(rui[r] - rui[l])\n    \n    for result in results:\n        print(result)\n\n# Example usage:\n# atcoder_ABC122_C()",
+    "Reasoning": "All three agents provided valid translations of the Java code into Python, preserving the functionality and producing compilable, executable code. The translations are semantically equivalent and functionally correct. Since all agents provided the same correct translation, any one of them can be considered the winner. For the sake of selection, Agent 1 is chosen.",
+    "Winning Agent": 1
+}

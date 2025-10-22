@@ -1,0 +1,5 @@
+{
+    "agent_response": "def atcoder_ABC162_D():\n    n = int(input())\n    s = input()\n    rc = gc = bc = 0\n    for i in range(n):\n        if s[i] == 'R':\n            rc += 1\n        elif s[i] == 'G':\n            gc += 1\n        else:\n            bc += 1\n    result = rc * gc * bc\n    for i in range(1, n + 1):\n        for k in range(i + 1, n + 1):\n            if (i + k) % 2 == 0:\n                is_char = s[i - 1]\n                ks_char = s[k - 1]\n                js_char = s[(i + k) // 2 - 1]\n                if is_char != ks_char and ks_char != js_char and js_char != is_char:\n                    result -= 1\n    print(result)\n\natcoder_ABC162_D()",
+    "Reasoning": "Agent 2 provided the most accurate and optimized translation of the Java code into Python. The translation correctly handles the input, counts the occurrences of 'R', 'G', and 'B', calculates the initial result, and adjusts it based on the specified conditions. The loop ranges and string indexing are correctly adjusted to match the Java code's behavior. The `math` import was unnecessary and removed for clarity.",
+    "Winning Agent": 2
+}

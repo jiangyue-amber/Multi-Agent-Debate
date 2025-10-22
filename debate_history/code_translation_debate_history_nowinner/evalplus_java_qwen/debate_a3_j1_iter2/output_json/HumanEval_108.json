@@ -1,0 +1,5 @@
+{
+    "agent_response": "def count_nums(arr):\n    def judge(x: int) -> int:\n        if x < 0:\n            x = -x\n            first_digit = -int(str(x)[0])\n            other_digits = int(str(x)[1:]) if len(str(x)) > 1 else 0\n            return 1 if first_digit + other_digits > 0 else 0\n        else:\n            sum_digits = 0\n            while x != 0:\n                sum_digits += x % 10\n                x //= 10\n            return 1 if sum_digits > 0 else 0\n    return sum(judge(x) for x in arr)\n\n# Test cases\nprint(count_nums([]))        # Output: 0\nprint(count_nums([-1, 11, -11]))  # Output: 1\nprint(count_nums([1, 1, 2]))     # Output: 3",
+    "Reasoning": "Agent 2's translation more accurately replicates the logic of the Java method `count_nums`, especially in how it handles negative numbers and sums the digits. The previous translations by Agent 1 and Agent 3 did not exactly match the Java logic for negative numbers, where the first digit should be negative while the rest are positive. Agent 2's version correctly implements this detail, ensuring semantic equivalence and functional correctness.",
+    "Winning Agent": 2
+}

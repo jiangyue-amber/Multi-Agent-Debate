@@ -1,0 +1,5 @@
+{
+    "agent_response": "import java.util.Scanner;\n\npublic class atcoder_ABC114_C {\n    static Scanner scanner;\n    static int N;\n\n    public static void main(String[] args) {\n        scanner = new Scanner(System.in);\n        N = scanner.nextInt();\n        System.out.println(aaa(\"0\"));\n    }\n\n    public static int aaa(String n) {\n        if (Integer.parseInt(n) > N) {\n            return 0;\n        }\n        int ans = 0;\n        // Check if the number is composed only of the digits 3, 5, and 7\n        if (!n.equals(\"0\") && n.matches(\"[357]+\")) {\n            ans = 1;\n        }\n        for (char i : \"753\".toCharArray()) {\n            ans += aaa(n + i);\n        }\n        return ans;\n    }\n}",
+    "Reasoning": "Agent 3 provided the most accurate translation of the Python code into Java. The code correctly checks if the number is composed only of the digits 3, 5, and 7 using the regular expression `\"[357]+\"`, and it recursively generates new numbers by appending '7', '5', and '3' to the current number string. This ensures that the Java code behaves the same way as the original Python code.",
+    "Winning Agent": 3
+}

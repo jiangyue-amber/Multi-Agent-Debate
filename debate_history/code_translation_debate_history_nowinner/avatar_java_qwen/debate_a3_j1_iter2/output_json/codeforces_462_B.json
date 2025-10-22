@@ -1,0 +1,5 @@
+{
+    "agent_response": "def codeforces_462_B():\n    n, k = map(int, input().split())\n    s = input()\n    count = [0] * 26\n    for c in s:\n        count[ord(c) - ord(\"A\")] += 1\n    count.sort(reverse=True)\n    res = 0\n    for i in range(26):\n        if count[i] >= k:\n            res += k * k\n            count[i] -= k\n            k = 0\n        else:\n            res += count[i] ** 2\n            k -= count[i]\n            count[i] = 0\n        if k == 0:\n            break\n    print(res)\n\n# Call the function to execute\ncodeforces_462_B()",
+    "Reasoning": "Agent 2 provided a corrected and efficient translation of the Java code into Python. The code addresses the issues in the original Java code, such as the incorrect class definition and usage, inefficient sorting in each iteration, and unnecessary output handling. The translated Python code is semantically equivalent to the corrected Java code and maintains the original functionality.",
+    "Winning Agent": 2
+}

@@ -1,0 +1,5 @@
+{
+    "agent_response": "import sys\nfrom collections import deque\n\ndef max_matching(v, p, g):\n    a = 0\n    o = 0\n    for w in g[v]:\n        if w == p:\n            continue\n        r = max_matching(w, v, g)\n        a += r // 2\n        o += r % 2\n    return 2 * a + min(1, o) + 1\n\ndef main():\n    input = sys.stdin.buffer.readline\n    n = int(input())\n    g = [[] for _ in range(n)]\n    for _ in range(n - 1):\n        a, b = map(int, input().split())\n        a -= 1\n        b -= 1\n        g[a].append(b)\n        g[b].append(a)\n    m = max_matching(0, -1, g) // 2\n    print(\"Second\" if 2 * m == n else \"First\")\n\nif __name__ == \"__main__\":\n    main()",
+    "Reasoning": "Agent 1 provided a complete and accurate translation of the Java code into Python, including the `max_matching` function and the `main` function that handles input and output. The code is syntactically correct and functionally equivalent to the original Java code. Agents 2 and 3 only provided the `max_matching` function without the complete code, making Agent 1 the most comprehensive and correct choice.",
+    "Winning Agent": 1
+}

@@ -1,0 +1,5 @@
+{
+    "agent_response": "def atcoder_AGC010_B():\n    N = int(input())\n    A = list(map(int, input().split()))\n    \n    if possible(N, A):\n        print(\"YES\")\n    else:\n        print(\"NO\")\n\ndef possible(N, A):\n    total_sum = sum(A)\n    NS = N * (N + 1) // 2\n    if total_sum % NS != 0:\n        return False\n    K = total_sum // NS\n    for i in range(N):\n        j = N - 1 if i == 0 else i - 1\n        d = K - (A[i] - A[j])\n        if d < 0 or d % N != 0:\n            return False\n    return True\n\n# To run the function, you would call it like this:\n# atcoder_AGC010_B()",
+    "Reasoning": "All three agents provided valid translations of the Java code into Python, preserving the functionality and producing compilable, executable code. However, the code provided by Agent 1, Agent 2, and Agent 3 is identical and correct. Since there is no significant difference in the quality or correctness of their translations, any one of them can be chosen as the winner. For the sake of selection, Agent 1 is chosen.",
+    "Winning Agent": 1
+}

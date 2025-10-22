@@ -1,0 +1,5 @@
+{
+    "agent_response": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int A = scanner.nextInt();\n        int B = scanner.nextInt();\n        int C = scanner.nextInt();\n        int X = scanner.nextInt();\n        int Y = scanner.nextInt();\n        scanner.close();\n\n        long ans = 10000000000L; // Use long to avoid overflow\n\n        for (int k = 0; k <= Math.max(X, Y); k++) {\n            long total = 2L * C * k + (long) A * Math.max(0, X - k) + (long) B * Math.max(0, Y - k);\n            if (total < ans) {\n                ans = total;\n            }\n        }\n\n        System.out.println(ans);\n    }\n}",
+    "Reasoning": "Agent 2 correctly identified and addressed the issue of integer overflow by using `long` for the `ans` and `total` variables. This ensures that the code handles large numbers correctly and maintains the functionality of the original Python code. The code is compilable, executable, and semantically equivalent to the original Python function.",
+    "Winning Agent": 2
+}

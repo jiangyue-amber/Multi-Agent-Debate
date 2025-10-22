@@ -1,0 +1,5 @@
+{
+    "agent_response": "import sys\nfrom itertools import combinations\n\ndef input():\n    return sys.stdin.readline().strip()\n\ndef INT():\n    return int(input())\n\ndef MAP():\n    return map(int, input().split())\n\ndef LIST():\n    return list(map(int, input().split()))\n\ndef ZIP(n):\n    return zip(*(MAP() for _ in range(n)))\n\nsys.setrecursionlimit(10 ** 9)\nINF = float('inf')\nmod = 10 ** 9 + 7\n\nN = INT()\nS = [input() for _ in range(N)]\nmarch = [\"M\", \"A\", \"R\", \"C\", \"H\"]\nmarch_lis = [0] * 5\n\nfor s in S:\n    if s[0].upper() in march:\n        march_lis[march.index(s[0].upper())] += 1\n\nans = 0\nfor x, y, z in combinations(march_lis, 3):\n    ans += x * y * z\n\nprint(ans)",
+    "Reasoning": "Agent 1's translation is the most comprehensive and closely mirrors the original Java code's structure and logic. It includes utility functions for input handling and uses `itertools.combinations` to calculate the combinations of three different letters, which is a more Pythonic approach. The code is also well-formatted and includes necessary imports and setup for handling input and output.",
+    "Winning Agent": 1
+}

@@ -1,0 +1,5 @@
+{
+    "agent_response": "def codeforces_189_A():\n    import sys\n    input = sys.stdin.read\n    data = input().split()\n    n = int(data[0])\n    a = int(data[1])\n    b = int(data[2])\n    c = int(data[3])\n    maxn = 4010\n    arr = [a, b, c]\n    dp = [float('-inf')] * maxn\n    dp[0] = 0\n    for i in range(1, maxn):  # Corrected loop to initialize all elements up to maxn\n        dp[i] = float('-inf')\n    for i in range(3):\n        for j in range(arr[i], maxn):\n            dp[j] = max(dp[j], dp[j - arr[i]] + 1)\n    print(dp[n])\n\nif __name__ == \"__main__\":\n    codeforces_189_A()",
+    "Reasoning": "Agent 3 provided the most accurate and corrected translation of the Java code into Python. The Java code had an issue with the initialization of the `dp` array, which was correctly addressed by Agent 3. The Python code now properly initializes all elements of the `dp` array up to `maxn` and correctly implements the dynamic programming logic to solve the problem.",
+    "Winning Agent": 3
+}

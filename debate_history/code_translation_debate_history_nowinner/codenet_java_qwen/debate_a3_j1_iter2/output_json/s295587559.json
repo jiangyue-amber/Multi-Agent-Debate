@@ -1,0 +1,5 @@
+{
+    "agent_response": "import re\n\ndef s295587559():\n    n = int(input())\n    num = [i + 1 for i in range(n)]\n    count = int(input())\n    pt = re.compile(r\"(\\d+),(\\d+)\")\n    for _ in range(count):\n        next_input = input().strip()\n        matcher = pt.match(next_input)\n        if matcher:\n            line = [int(matcher.group(i)) - 1 for i in range(1, 3)]\n            num[line[0]], num[line[1]] = num[line[1]], num[line[0]]\n    for i in range(n):\n        print(num[i])\n\ns295587559()",
+    "Reasoning": "All three agents provided translations that are functionally correct and semantically equivalent to the original Java code. However, Agent 2 and Agent 3 both identified and corrected the issues in the previous translation provided by Agent 1. Specifically, they corrected the input reading and matcher usage. Since both Agent 2 and Agent 3 provided the same corrected code, either could be considered the winner. For the sake of this evaluation, Agent 2 is selected as the winner.",
+    "Winning Agent": 2
+}

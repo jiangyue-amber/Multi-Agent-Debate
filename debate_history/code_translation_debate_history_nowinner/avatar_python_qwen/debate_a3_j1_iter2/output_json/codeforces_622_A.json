@@ -1,0 +1,5 @@
+{
+    "agent_response": "import java.util.Scanner;\n\npublic class codeforces_622_A {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        long n = sc.nextLong();\n        long l = 1;\n        long r = n;\n        while (l < r) {\n            long mid = l + (r - l + 1) / 2; // Adjusted to ensure correct convergence\n            long idxcnt = mid * (mid + 1) / 2;\n            if (idxcnt > n) {\n                r = mid - 1;\n            } else {\n                l = mid;\n            }\n        }\n        long idxcnt = l * (l + 1) / 2;\n        System.out.println(n - idxcnt);\n        sc.close();\n    }\n}",
+    "Reasoning": "The winning agent is Agent 2 because their Java code correctly implements the binary search logic to find the largest triangular number less than or equal to `n` and calculates the difference between `n` and this triangular number. The key adjustment in the binary search logic ensures that `l` converges to the correct value after the loop, which was not properly handled in Agent 1's code.",
+    "Winning Agent": 2
+}

@@ -1,0 +1,5 @@
+{
+    "agent_response": "def atcoder_ABC164_D():\n    S = input().strip()\n    N = len(S)\n    mod_cnt = [0] * 2019\n    radix = 1\n    cumulative_mod = 0\n    \n    for i in range(N - 1, -1, -1):\n        digit = int(S[i])\n        tmp = (digit * radix) % 2019\n        cumulative_mod = (cumulative_mod + tmp) % 2019\n        mod_cnt[cumulative_mod] += 1\n        radix = (radix * 10) % 2019\n    \n    ans = mod_cnt[0] * (mod_cnt[0] - 1) // 2\n    for i in range(1, 2019):\n        ans += mod_cnt[i] * (mod_cnt[i] - 1) // 2\n    \n    print(ans)\n\n# Call the function to execute\natcoder_ABC164_D()",
+    "Reasoning": "Agent 2 provided a Python translation that accurately reflects the logic of the Java code while being more efficient and readable. The code is semantically equivalent to the Java code, preserves functionality, and is compilable and executable in Python. Agent 1's translation was close but included unnecessary elements like `mod_arr`, which is not used in the final calculation. Agent 3's translation was also close but had a formatting issue and did not match the requested function signature exactly.",
+    "Winning Agent": 2
+}

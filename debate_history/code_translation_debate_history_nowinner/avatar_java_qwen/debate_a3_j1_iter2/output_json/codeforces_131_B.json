@@ -1,0 +1,5 @@
+{
+    "agent_response": "import sys\ninput = sys.stdin.readline\nn = int(input())\ncnt = [0] * 21  # Array to count occurrences of numbers from -10 to 10\nfor _ in range(n):\n    num = int(input())\n    cnt[num + 10] += 1  # Adjust index by adding 10\n\nresult = 0\nfor i in range(10):\n    result += cnt[i] * cnt[20 - i]  # Multiply count of i with count of -i\n\n# Add the combination of pairs of zeros\nresult += (cnt[10] * (cnt[10] - 1)) // 2\n\nprint(result)",
+    "Reasoning": "Agent 2 and Agent 3 provided the same correct translation of the Java code into Python, which accurately mirrors the logic of the Java code. Agent 1's translation, while using a `Counter` from the `collections` module, does not exactly follow the logic of the Java code, particularly in the way it handles the counting and calculation of pairs. Therefore, Agent 2 and Agent 3 are both correct, but since we need to specify one winner, we choose Agent 2.",
+    "Winning Agent": 2
+}

@@ -1,0 +1,5 @@
+{
+    "agent_response": "import sys\n\ndef main():\n    input = sys.stdin.read\n    data = input().split()\n    \n    soz = data[0]\n    a = [0] * (len(soz) + 1)\n    \n    for i in range(1, len(soz)):\n        a[i] = a[i - 1]\n        if soz[i - 1] == soz[i]:\n            a[i] += 1\n    \n    q = int(data[1])\n    index = 2\n    for _ in range(q):\n        m = int(data[index]) - 1\n        l = int(data[index + 1]) - 1\n        index += 2\n        print(a[l] - a[m])\n\nif __name__ == \"__main__\":\n    main()",
+    "Reasoning": "All three agents provided valid translations of the Java code into Python, maintaining the logic and functionality of the original code. However, Agent 1's translation is the most consistent with the original Java code's structure and naming conventions, and it includes a `main` function that encapsulates the logic, which is a common practice in Python for organizing code. Therefore, Agent 1's translation is selected as the winning translation.",
+    "Winning Agent": 1
+}
